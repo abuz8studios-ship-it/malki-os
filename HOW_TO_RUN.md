@@ -27,3 +27,6 @@
 - Backend smoke test on its own: `cd malki-os && python -m backend.smoke_test` — if that passes, the core is fine.
 
 Bismillah.
+
+## Configuration
+Copy `.env.example` to `.env` and add your keys. Optionally copy `data/config.example.json` to `data/config.json`.

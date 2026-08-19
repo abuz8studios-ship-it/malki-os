@@ -11,7 +11,7 @@
     "dev:vite": "vite",
     "dev:electron": "wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .",
     "build": "tsc && vite build",
-    "build:backend": "cd backend && pyinstaller pyinstaller.spec",
+    "build:backend": "BUILD_INSTALLER.bat",
     "dist": "npm run build && npm run build:backend && electron-builder",
     "dist:win": "npm run build && npm run build:backend && electron-builder --win",
     "dist:mac": "npm run build && npm run build:backend && electron-builder --mac",
