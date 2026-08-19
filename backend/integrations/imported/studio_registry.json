@@ -1,0 +1,39 @@
+{
+  "name": "ABU StudioOS",
+  "version": "2026-03-13",
+  "roots": {
+    "studio_os": "E:/ABU/StudioOS",
+    "openclaw_state": "/home/abuz8/.openclaw",
+    "openclaw_workspace": "/home/abuz8/.openclaw/workspace",
+    "council_extension": "/home/abuz8/.openclaw/workspace/council_extension",
+    "studio_mvp": "/home/abuz8/.openclaw/workspace/council_table/studio_mvp.py",
+    "worker_router": "C:/Windows/System32/studio_worker_router.py",
+    "comfyui_root": "E:/ABU/AI/ComfyUI",
+    "shared_models": "E:/ABU/MODELS",
+    "avatar_stack": "E:/ABU/AvatarStack"
+  },
+  "services": {
+    "studio_mvp": "http://127.0.0.1:29212",
+    "worker_router": "http://127.0.0.1:29213",
+    "openclaw_gateway": "http://127.0.0.1:18789",
+    "ollama": "http://172.21.32.1:11434",
+    "comfyui": "http://172.21.32.1:8188"
+  },
+  "memory": {
+    "shared_inbox": "E:/ABU/StudioOS/memory/inbox.md",
+    "shared_log": "E:/ABU/StudioOS/logs/changes.md",
+    "openclaw_databases": [
+      "/home/abuz8/.openclaw/memory/main.sqlite",
+      "/home/abuz8/.openclaw/memory/coder.sqlite",
+      "/home/abuz8/.openclaw/memory/content.sqlite",
+      "/home/abuz8/.openclaw/memory/researcher.sqlite",
+      "/home/abuz8/.openclaw/memory/revenue.sqlite"
+    ]
+  },
+  "policy": {
+    "openclaw_memory_protected": true,
+    "project_root_preferred_for_agents": true,
+    "use_subscription_context_when_available": true,
+    "bounded_workers_only": true
+  }
+}

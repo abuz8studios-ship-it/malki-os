@@ -1,0 +1,84 @@
+{
+  "name": "malki-os",
+  "version": "1.0.0",
+  "description": "Your sovereign mind. Your empire builder.",
+  "main": "electron/main.js",
+  "author": "ABUZ8 LLC",
+  "license": "Proprietary",
+  "scripts": {
+    "dev": "concurrently \"npm:dev:backend\" \"npm:dev:vite\" \"npm:dev:electron\"",
+    "dev:backend": "python -m uvicorn backend.main:app --port 8900 --reload --reload-dir backend",
+    "dev:vite": "vite",
+    "dev:electron": "wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .",
+    "build": "tsc && vite build",
+    "build:backend": "cd backend && pyinstaller pyinstaller.spec",
+    "dist": "npm run build && npm run build:backend && electron-builder",
+    "dist:win": "npm run build && npm run build:backend && electron-builder --win",
+    "dist:mac": "npm run build && npm run build:backend && electron-builder --mac",
+    "dist:linux": "npm run build && npm run build:backend && electron-builder --linux"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2",
+    "zustand": "^4.5.5",
+    "@tanstack/react-query": "^5.56.2",
+    "lucide-react": "^0.441.0",
+    "framer-motion": "^11.5.4",
+    "d3": "^7.9.0",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.5.2"
+  },
+  "devDependencies": {
+    "electron": "^30.5.1",
+    "electron-builder": "^24.13.3",
+    "vite": "^5.4.8",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.6.2",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@types/node": "^22.5.5",
+    "@types/d3": "^7.4.3",
+    "tailwindcss": "^3.4.12",
+    "postcss": "^8.4.47",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.0.1",
+    "wait-on": "^8.0.1",
+    "cross-env": "^7.0.3"
+  },
+  "build": {
+    "appId": "com.abuz8.malki-os",
+    "productName": "Malki OS",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "build/bin/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "build/bin",
+        "to": "bin"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "electron/icons/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "electron/icons/icon.icns",
+      "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "electron/icons/icon.png"
+    }
+  }
+}

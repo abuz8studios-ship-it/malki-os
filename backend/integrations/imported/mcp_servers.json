@@ -1,0 +1,36 @@
+{
+  "servers": [
+    {
+      "name": "claude_desktop_bridge",
+      "transport": "http",
+      "url": "http://localhost:7734",
+      "enabled": false,
+      "note": "HTTP transport not wired in MCP handler yet; bridge is still reachable directly at :7734."
+    },
+    {
+      "name": "filesystem",
+      "transport": "stdio",
+      "command": "npx.cmd",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "E:\\ABU\\QADIR_CORE"],
+      "enabled": true,
+      "note": "Lets QadirCore read/write its own files via MCP. .cmd suffix required on Windows Python subprocess."
+    },
+    {
+      "name": "github",
+      "transport": "stdio",
+      "command": "npx.cmd",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {"GITHUB_PERSONAL_ACCESS_TOKEN": ""},
+      "enabled": false,
+      "note": "Paste token and flip enabled when ready"
+    },
+    {
+      "name": "google-drive",
+      "transport": "stdio",
+      "command": "npx.cmd",
+      "args": ["-y", "@modelcontextprotocol/server-gdrive"],
+      "enabled": false,
+      "note": "Uses google OAuth from credentials/google.json"
+    }
+  ]
+}
